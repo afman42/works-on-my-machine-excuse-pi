@@ -11,6 +11,8 @@ def validate(text: str) -> None:
         raise ValueError("entry must be 1-280 characters")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     for needle in ("laptop", ".env", "uncommitted", "onboarding"):
         if needle not in text:
             raise ValueError(f"entry must mention {needle!r}")
